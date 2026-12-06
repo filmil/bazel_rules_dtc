@@ -9,6 +9,12 @@ build --incompatible_enable_proto_toolchain_resolution
 common --registry=https://raw.githubusercontent.com/filmil/bazel-registry/main
 common --registry=https://bcr.bazel.build
 
+# Compile C as C17. GCC 15 (Ubuntu 26.04, now GitHub's ubuntu-latest)
+# defaults to C23, where bool and _Generic changes break the gnulib code in
+# tools built from source, such as m4. C++ is not affected.
+build --conlyopt=-std=gnu17
+build --host_conlyopt=-std=gnu17
+
 # Allows temporary user settings to be placed here. From
 # https://bazel.build/configure/best-practices#bazelrc-file
 try-import %workspace%/user.bazelrc
