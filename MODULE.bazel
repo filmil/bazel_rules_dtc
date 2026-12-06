@@ -11,6 +11,12 @@ bazel_dep(name = "dtc", version = "1.7.2.bcr.1")
 bazel_dep(name = "bazel_skylib", version = "1.9.0")
 bazel_dep(name = "bazel_lib", version = "3.3.1")
 
+# m4 comes in through dtc's flex and bison. Before 1.4.21 its bundled gnulib
+# headers clash with the glibc on Ubuntu 26.04 (GitHub's ubuntu-latest):
+# "expected identifier or '(' before '_Generic'" in lib/stdlib.h. Asking
+# for 1.4.21 here raises the version for users of this module too.
+bazel_dep(name = "m4", version = "1.4.21.bcr.8")
+
 # Documentation generation and linting.
 bazel_dep(name = "stardoc", version = "0.8.1", dev_dependency = True)
 bazel_dep(name = "buildifier_prebuilt", version = "8.5.1.2", dev_dependency = True)
